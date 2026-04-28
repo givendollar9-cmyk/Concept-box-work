@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Document</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    .header {
+      background: white;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    .logo h2 {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .logo span {
+      color: forestgreen;
+    }
+    .nav ul {
+      display: flex;
+      list-style: none;
+    }
+    .nav ul li {
+      margin-left: 20px;
+    }
+    .nav ul li a {
+      text-decoration: none;
+      color: dimgray;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+    .nav ul li a:hover {
+      color: #7bbf43;
+    }
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background: black;
+      margin: 4px 0;
+    }
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: flex;
+      }
+      .nav {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 100%;
+        background: #fff;
+        display: none;
+      }
+      .nav ul {
+        flex-direction: column;
+        text-align: center;
+      }
+      .nav ul li {
+        margin: 15px 0;
+      }
+      .nav.active {
+        display: block;
+      }
+    }
+    .hero {
+      height: 400px;
+      background: url('fish.jpg') no-repeat center center/cover;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      top: 0;
+      left: 0;
+    }
+    .hero-content {
+      position: relative;
+      color: white;
+      max-width: 800px;
+      padding: 20px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    .com {
+      max-width: 800px;
+      margin: 20px;
+      color: gray;
+      line-height: 1.5;
+    }
+    .com h2 {
+      font-size: 30px;
+      font-weight: bold;
+      color: black;
+    }
+    .com p {
+      font-size: 16px;
+      color: gray;
+      margin-bottom: 30px;
+    }
+    .ser-container {
+      display: flex;
+      justify-content: space-between;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: dimgray;
+      color: white;
+    }
+    .ser-left {
+      flex: 1;
+      padding-right: 20px;
+    }
+    .ser-left h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: white;
+    }
+    .ser-left h2 span {
+      color: forestgreen;
+    }
+    .ser-left p {
+      font-size: 14px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    .ser-right {
+      display: flex;
+      justify-content: space-between;
+      flex: 2;
+    }
+    .ser-right h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: white;
+    }
+    .ser-right h2 span {
+      color: forestgreen;
+    }
+    .ser-right p {
+      font-size: 14px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    .con {
+      max-width: 800px;
+      margin: auto;
+      background-color: ghostwhite;
+      opacity: 0.8;
+      padding: 20px;
+    }
+    .con h1 {
+      font-size: 24px;
+      font-weight: bold;
+      color: black;
+      text-align: center;
+    }
+    .con p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: black;
+    }
+    .contact-us-btn {
+      background-color: green;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .contact-us-btn:hover {
+      background-color: darkgreen;
+    }
+    
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: black;
+      color: white;
+    }
+    .footer-left {
+      flex: 1;
+      padding-right: 20px;
+    }
+    .footer-left h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #fff;
+    }
+    .footer-left h2 span {
+      color: forestgreen;
+    }
+    .footer-left p {
+      font-size: 14px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    
+    }
+    .footer-right {
+      display: flex;
+      justify-content: space-between;
+      flex: 2;
+    }
+    .quick-links, .contact-us {
+      flex: 1;
+      padding: 0 20px;
+    }
+    .quick-links h3, .contact-us h3 {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    .quick-links ul {
+      list-style: none;
+      padding: 0;
+    }
+    .quick-links ul li {
+      margin-bottom: 10px;
+    }
+    .quick-links ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .contact-us p {
+      font-size: 14px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .contact-us a {
+      color:forestgreen;
+      text-decoration: none;
+    }
+    
+    
+  </style>
+</head>
+<body>
+  <div id="header">
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <h2><span>Concept</span> Box</h2>
+        </div>
+        <nav class="nav" id="navMenu">
+          <ul>
+            <li><a href="                
+            <li><a href="#">About</a></li>
+            <li><a href="                    
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="menuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+    <header class="hero">
+      <div class="overlay"></div>
+      <div class="hero-content">
+        <h1>ABOUT US</h1>
+        <p> HOME/ABOUT US </p>
+      </div>
+    </header>
+  </div>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+  </script>
+  <div class="com">
+    <h2>Company Overview</h2>
+    <br>
+    <p>Concept Box is a technology company that provides a wide range of services in Environmental Monitoring, Hydrometry, call centers, and Network equipment. Our company is committed to delivering innovative and cost-effective solutions to our clients, enabling them to stay ahead of the curve in their respective industries. At Concept Box, we believe that technology should be a tool to help communities and businesses achieve their goals, rather than a hindrance. Our team of experts has extensive knowledge and experience in the latest technologies, ensuring that we provide cutting-edge solutions that help our clients and communities.</p>
+  </div>
+  <div class="ser-container">
+    <div class="ser-left">
+      <div class="mission">
+        <h3>Our<span>Mission</span></h3>
+        <p>Box is committed to providing innovative, reliable, and cost-effective technology solutions to our clients. We are dedicated to staying at the forefront of our industry and leveraging the latest technologies to help our clients stay ahead of the curve.</p>
+      </div>
+    </div>
+    <div class="ser-right">
+      <div class="vision">
+        <h3>Our<span>Vision</span></h3>
+        <p>Our vision is to be a leading technology company that delivers exceptional customer service and helps our clients achieve their business objectives through the effective use of technology.</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="con">
+    <h1>We conserve the Environment for the Future Generation</h1>
+    <br>
+    <p> We conserve the Environment for the Future Generation </p>
+    <br>
+    <button class="contact-us-btn">Contact us</button>
+  </div>
+  
+  <footer class="footer-container">
+    <div class="footer-left">
+      <h2>Concept <span>Box</span></h2>
+      <p>Our team consists of experienced Hydrologists, Application and Database developers, and network administrators. At Concept Box limited, we use creative ideas, cutting-edge technologies and proven methodologies to meet our highly valued clients' needs.</p>
+      
+    </div>
+    <div class="footer-right">
+      <div class="quick-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="                
+          <li><a href="#">About Us</a></li>   
+          
+          <li><a href="
+          <li><a href="#">Products</a></li>
+        </ul>
+      </div>
+      <div class="contact-us">
+        <h3>Contact Us</h3>
+        <p>3rd Floor, Kamure House Plot 128 Old Kira Road, Bukoto.<br>Kampala, Uganda</p>
+        <p>+256 757209307</p>
+        <p><a href="mailto:info@conceptbox.co.ug">info@conceptbox.co.ug</a></p>
+      </div>
+    </div>
+  </footer>
+
+ 
+  
+</body>
+</html>

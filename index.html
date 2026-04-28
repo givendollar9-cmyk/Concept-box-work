@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Document</title>
+  <style>
+  * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+.header {
+  background: white;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px black(0,0,0,0.05);
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 45px;
+  margin-right: 10px;
+}
+
+.logo h2 {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: forestgreen;
+}
+
+
+.nav ul {
+  display: flex;
+  list-style: none;
+}
+
+.nav ul li {
+  margin-left: 20px;
+}
+
+.nav ul li a {
+  text-decoration: none;
+  color: dimgray;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.nav ul li a:hover {
+  color: #7bbf43;
+}
+
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: black;
+  margin: 4px 0;
+}
+
+
+@media (max-width: 768px) {
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    background: #fff;
+    display: none;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nav ul li {
+    margin: 15px 0;
+  }
+
+  .nav.active {
+    display: block;
+  }
+}
+
+.hero {
+  height: 100vh;
+  background: url('your.jpg') no-repeat center center/cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  top: 0;
+  left: 0;
+}
+
+.hero-content {
+  position: relative;
+  color: white;
+  max-width: 800px;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.scroll-down {
+  margin-top: 30px;
+  font-size: 2rem;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  line-height: 45px;
+  display: inline-block;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+}
+
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+}
+
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.card {
+    background: wheat;
+    border: 2px solid mediumaquamarine;
+    border-radius: 6px;
+    padding: 25px 20px;
+    text-align: center;
+    width: 260px; 
+}
+
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px black(0,0,0,0.1);
+}
+
+
+
+
+.card h2 {
+    font-size: 18px;
+    color: black;
+    margin-bottom: 10px;
+}
+
+
+.card p {
+    color: gray;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.about-us {
+      max-width: 800px;
+      margin: auto;
+      background-color:black;
+      opacity: 0.8;
+      padding:20px;
+    }
+    .about-us h1 {
+      font-size: 24px;
+      font-weight: bold;
+      color:white;
+      text-align: center;
+    } 
+    .about-us p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: whitesmoke;
+    }
+    .read-more-btn {
+      background-color: forestgreen;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .read-more-btn:hover {
+      background-color: darkgreen;
+    }
+    .image-container img {
+      width: 100%;
+      height: 300px;
+      margin-top: 20px;
+      opacity :0.6;
+      padding-right:8px;
+      
+    }
+    
+    .services-section {
+      max-width: 800px;
+      margin: 20px;
+      color: gray
+      line-height: 1.5;
+    }
+    .services-section h2 {
+      font-size: 30px;
+      font-weight: bold;
+      color: black;
+    }
+    .services-section p {
+      font-size: 16px;
+      color: gray;
+      margin-bottom: 30px;
+    }
+    .service-item {
+      margin-bottom: 25px;
+    }
+    .service-item h3 {
+      font-size: 20px;
+      font-weight: bold;
+      color: black;
+      display: flex;
+      align-items: center;
+    }
+    .service-item h3::before {
+      content: "→";
+      color: forestgreen;
+      font-size: 30px;
+      margin-right: 8px;
+    }
+    .service-item p {
+      margin-left: 20px;
+      font-size: 15px;
+      color: gray;
+    }
+    
+    .img-container img {
+      width: 300px;
+      height: 300px;
+      margin-top: 20px;
+      padding-left:70px;
+      padding-bottom:50px;
+      
+    }
+    .page{
+      background-color:gray;
+      margin: auto;
+      padding:20px;
+    }
+    }
+    .page h4 {font-size:75px;
+  
+      
+    }
+    img:hover{
+      transform: translateY(-5px);
+    box-shadow: 0 8px 20px black(0,0,0,0.1);
+    }
+    
+        .footer-container {
+      display: flex;
+      justify-content: space-between;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: black;
+      color: white;
+    }
+    .footer-left {
+      flex: 1;
+      padding-right: 20px;
+    }
+    .footer-left h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #fff;
+    }
+    .footer-left h2 span {
+      color: forestgreen;
+    }
+    .footer-left p {
+      font-size: 14px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    
+    }
+    .footer-right {
+      display: flex;
+      justify-content: space-between;
+      flex: 2;
+    }
+    .quick-links, .contact-us {
+      flex: 1;
+      padding: 0 20px;
+    }
+    .quick-links h3, .contact-us h3 {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    .quick-links ul {
+      list-style: none;
+      padding: 0;
+    }
+    .quick-links ul li {
+      margin-bottom: 10px;
+    }
+    .quick-links ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .contact-us p {
+      font-size: 14px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .contact-us a {
+      color:forestgreen;
+      text-decoration: none;
+    }
+    
+</style>
+</head>
+<body>
+ <div id="header">
+
+<header class="header">
+  <div class="container">
+
+    
+  
+    <div class="logo">
+    
+      <h2><span>Concept</span> Box</h2>
+    </div>
+
+    
+    <nav class="nav" id="navMenu">
+      <ul>
+        <li><a href="indet.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    
+    <div class="menu-toggle" id="menuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </div>
+
+</header>
+<header class="hero">
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <h1>ENVIRONMENT CONSERVATION WITH TECHNOLOGY</h1>
+    <p>
+      We provide equipment and systems for monitoring the quality and quantity
+      of surface and underground water in the region.
+    </p>
+
+    <div class="scroll-down">
+      ↓
+    </div>
+  </div>
+  </div>
+</header>
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navMenu = document.getElementById('navMenu');
+
+  menuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+  });
+</script>
+<div class="cards-container">
+
+    <div class="card">
+        
+        <h2>Hydrometry</h2>
+        <p>
+            Measurement and analysis of water in natural environments for better
+            resource management.
+        </p>
+    </div>
+
+    <div class="card">
+        
+        <h2>Environmental Monitoring</h2>
+        <p>
+            Providing sustainable environmental solutions with modern monitoring systems.
+        </p>
+    </div>
+
+    <div class="card">
+        
+        <h2>Automated Weather Stations</h2>
+        <p>
+            Real-time weather tracking for accurate forecasting and decision making.
+        </p>
+    </div>
+    <div class="card">
+        
+        <h2>Call Center Setup and Configuration</h2>
+        <p>
+            Our call center Setup and Configuration services leverage the lastest technologies and best practices to help businesses deliver exceptional customer services.
+        
+        </p>
+    </div>
+
+</div>
+<div class="about-us">
+    <h1>ABOUT US</h1>
+    <br>
+    <p>
+      Our team of experts have extensive knowledge and experience in the latest technologies, ensuring that we can provide cutting-edge solutions that help our clients stay ahead of the curve. We understand that every business is different, which is why we take a collaborative approach to every project, working closely with our clients to understand their objectives and develop solutions that meet their specific needs.
+    </p>
+    <br>
+    <button class="read-more-btn">Read More</button>
+    <div class="image-container">
+      <img src="plant.jpg" alt="Team working in the field">
+    </div>
+
+  </div>
+  
+  <div class="services-section">
+    <h2>Our Services</h2>
+    <p>We have the knowledge and tools to create specialized solutions that are catered to your particular needs, whether you need real-time remote monitoring, undersea mapping, environmental monitoring, or telecommunication solutions.</p>
+    
+    <div class="service-item">
+      <h3>Telemetry</h3>
+      <p>Our Telemetry solutions provide real-time monitoring and data analysis to help businesses make informed decisions and optimize their operations.</p>
+    </div>l
+    
+    <div class="service-item">
+      <h3>Bathymetry</h3>
+      <p>Our Bathymetry services provide accurate depth measurements for lakes, rivers, and other water bodies to support various applications, including dredging, construction, and navigation.</p>
+    </div>
+    
+    <div class="service-item">
+      <h3>Environmental monitoring</h3>
+      <p>Our Environmental Monitoring solutions help businesses stay compliant with regulations and manage environmental impacts effectively.</p>
+    </div>
+    
+    <div class="service-item">
+      <h3>Automated Weather Stations</h3>
+      <p>Our Telecommunication services provide reliable and scalable solutions for businesses of all sizes, including VoIP phone systems, video conferencing, and unified communications.</p>
+    </div>
+    
+    <div class="service-item">
+      <h3>Our call center services</h3>
+      <p>Our Call Center Setup and Configuration services leverage the latest technologies and best practices to help businesses deliver exceptional customer service.</p>
+    </div>
+    
+    <div class="service-item">
+      <h3>Network Equipment</h3>
+      <p>Our Network Equipment solutions provide businesses with reliable and efficient network infrastructure to support their operations.</p>
+      <button class="service-btn">Go to Services</button>
+    </div>
+    
+  </div>
+  
+  <div class="page">
+    
+      <h4> Outdoor Access Point</h4>
+    
+  <br>
+    <p>
+      Discover our selection of cutting-edge technological devices that are intended to simplify, improve, and enhance your daily activities.Our items are sourced from top producers and are certain to fulfill the highest standards of quality.
+    </p>
+    <br>
+    <div class="img-container">
+      <img src="access.jpg" alt="Team working in the
+      field">
+      
+      
+    
+     <img src="routers.jpg" alt="Team working in the
+      field">
+      
+       <img src="network.jpg" alt="Team working in the
+      field">
+      
+       <img src="transceivers.jpg" alt="Team working in the
+      field">
+      
+       <img src="indoor.jpg" alt="Team working in <the></the>
+      field">
+    
+    
+    
+    
+    </div>
+  </div>
+  
+  <footer class="footer-container">
+    <div class="footer-left">
+      <h2>Concept <span>Box</span></h2>
+      <p>Our team consists of experienced Hydrologists, Application and Database developers, and network administrators. At Concept Box limited, we use creative ideas, cutting-edge technologies and proven methodologies to meet our highly valued clients' needs.</p>
+      
+    </div>
+    <div class="footer-right">
+      <div class="quick-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="                
+          <li><a href="#">About Us</a></li>   
+          
+          <li><a href="
+          <li><a href="#">Products</a></li>
+        </ul>
+      </div>
+      <div class="contact-us">
+        <h3>Contact Us</h3>
+        <p>3rd Floor, Kamure House Plot 128 Old Kira Road, Bukoto.<br>Kampala, Uganda</p>
+        <p>+256 757209307</p>
+        <p><a href="mailto:info@conceptbox.co.ug">info@conceptbox.co.ug</a></p>
+      </div>
+    </div>
+  </footer>
+
+ 
+  </body>
+</html>
